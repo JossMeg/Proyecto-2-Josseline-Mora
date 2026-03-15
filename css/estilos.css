@@ -1,0 +1,211 @@
+﻿/* ===================================================== */
+/* 1. BASES Y FUENTES                                    */
+/* ===================================================== */
+
+/* Importa las fuentes desde Google Fonts:
+   - 'Fredoka' para textos generales
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Playfair+Display:wght@700&display=swap');
+
+/* Aplica box-sizing a todos los elementos para incluir padding y border dentro del tamaño total */
+* {
+    box-sizing: border-box;
+}
+
+/* ===================================================== */
+/* 1.a Estilos generales del body                         */
+/* ===================================================== */
+body {
+    margin: 0; /* Quita márgenes por defecto del navegador */
+    padding: 0; /* Quita padding por defecto */
+    font-family: 'Fredoka', sans-serif; /* Fuente principal del sitio */
+    background-color: #cfdacb; /* Color de fondo verde claro */
+    color: #0c3d1f; /* Color del texto principal */
+    line-height: 1.6; /* Espaciado de líneas para mejorar legibilidad */
+}
+
+/* ===================================================== */
+/* 2. HEADER Y NAVEGACIÓN                                */
+/* ===================================================== */
+header {
+    background-color: #3fa34d; /* Verde más oscuro para el header */
+    display: flex; /* Flexbox para alinear elementos horizontalmente */
+    justify-content: space-between; /* Separar logo y menú */
+    align-items: center; /* Centrar verticalmente los elementos */
+    padding: 15px 50px; /* Espaciado interno del header */
+}
+
+
+.logo {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 30px;
+    margin: 0;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* Menú de navegación */
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+    margin: 0;
+    align-items: center;
+}
+
+nav a {
+    text-decoration: none; /* Quita subrayado */
+    color: white; /* Texto blanco */
+    font-weight: bold; /* Más visible */
+}
+
+/* ===================================================== */
+/* 3. INICIO (Sección Principal)                         */
+/* ===================================================== */
+.principal {
+    display: flex; /* Layout horizontal */
+    justify-content: center; /* Centra el contenido horizontalmente */
+    align-items: center; /* Centra verticalmente */
+    padding: 60px 10%; /* Espacio interno de la sección */
+    position: relative; /* Para colocar la barra detrás del contenido */
+    gap: 50px; /* Espacio entre elementos internos */
+}
+
+/* Barra verde de fondo decorativa */
+.barra {
+    position: absolute; /* Para colocarla detrás */
+    width: 85%;
+    height: 380px;
+    background-color: #a6d89d; /* Verde base */
+    border-radius: 30px;
+    z-index: -1; /* Detrás de otros elementos */
+    border: 2px solid #90c695; /* Borde más oscuro */
+}
+
+/* Estilo general para imágenes y videos dentro de secciones explicativas */
+.imagen img, .imagen-explicacion img, .imagen-explicacion video {
+    width: 400px; /* Ancho fijo */
+    height: auto; /* Mantener proporción */
+    border-radius: 20px; /* Bordes redondeados */
+    border: 5px solid white; /* Borde blanco para destacar */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1); /* Sombra suave */
+}
+
+.texto h2 {
+    font-size: 50px; /* Tamaño del subtítulo principal */
+    font-family: 'Fredoka', sans-serif; /* Fuente */
+    margin: 0; /* Sin márgenes extra */
+}
+
+/* ===================================================== */
+/* 4. TIPOS DE TEXTO (Cajas de Explicación)              */
+/* ===================================================== */
+.contenido {
+    padding: 40px 10%; /* Espacio interno para toda la sección */
+}
+
+/* Caja general que contiene texto + imagen */
+.caja-explicacion {
+    display: flex; /* Flex horizontal para texto e imagen */
+    align-items: center; /* Centrado vertical */
+    justify-content: center; /* Centrado horizontal */
+    gap: 40px; /* Espacio entre imagen y texto */
+    background-color: #a6d89d; /* Fondo verde */
+    padding: 30px;
+    border-radius: 25px; /* Bordes redondeados */
+    margin-bottom: 30px; /* Separación inferior */
+    border: 2px solid #90c695; /* Borde verde oscuro */
+}
+
+/* Flex para que el texto ocupe espacio disponible */
+.texto-explicacion {
+    flex: 1;
+}
+
+/* Imagen con ancho fijo y que no crezca ni encoja */
+.imagen-explicacion {
+    flex: 0 0 400px; /* Fijo a 400px */
+}
+
+/* Estilo profesional para tablas */
+table {
+    width: 100%; /* Ocupa todo el ancho de la sección */
+    border-collapse: collapse; /* Unir bordes de celdas */
+    background-color: #f4f9f3; /* Fondo blanco verdoso */
+    border-radius: 15px; /* Bordes redondeados */
+    overflow: hidden; /* Que no sobresalga el borde */
+    margin-top: 20px; /* Separación superior */
+}
+
+th {
+    background-color: #0c3d1f; /* Verde oscuro para encabezado */
+    color: white; /* Texto blanco */
+    padding: 15px; /* Espacio interno */
+}
+
+td {
+    padding: 12px; /* Espacio interno */
+    border: 1px solid #c1d1bc; /* Borde suave */
+    text-align: left; /* Texto alineado a la izquierda */
+}
+
+/* Alternancia de color de filas para mejor legibilidad */
+tr:nth-child(even) {
+    background-color: #dcedd9; /* Verde muy claro */
+}
+
+/* ===================================================== */
+/* 5. BOTONES Y FOOTER                                   */
+/* ===================================================== */
+
+/* Botones para escuchar texto */
+.boton-escuchar {
+    background-color: #3fa34d; /* Verde del tema */
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px; /* Bordes redondeados */
+    cursor: pointer; /* Cambia cursor al pasar por encima */
+    font-weight: bold;
+    margin: 10px 5px 10px 0; /* Margen superior, derecha, inferior, izquierda */
+}
+
+/* Footer del sitio */
+footer {
+    background-color: #2a2a2a; /* Gris oscuro */
+    color: white;
+    padding: 20px 10%; /* Espacio interno y lateral */
+    display: flex;
+    justify-content: space-between; /* Separar izquierda y derecha */
+    align-items: center;
+}
+
+/* Botones de accesibilidad dentro del footer */
+.accesibilidad button {
+    background: white; /* Fondo blanco */
+    border: none;
+    padding: 5px 10px; /* Espaciado interno */
+    margin-left: 5px; /* Separación entre botones */
+    border-radius: 5px; /* Bordes redondeados */
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.titulo-reto {
+    text-align: center;
+    font-size: 42px;
+    color: #2e7d32;
+    margin: 30px 0;
+    font-family: 'Fredoka', sans-serif;
+    letter-spacing: 1px;
+}
+
+    .titulo-reto::after {
+        content: "";
+        display: block;
+        width: 120px;
+        height: 4px;
+        background: #66bb6a;
+        margin: 10px auto;
+        border-radius: 3px;
+    }
+

@@ -1,0 +1,200 @@
+﻿<!DOCTYPE html>
+<!-- Define el tipo de documento como HTML5 -->
+
+<html lang="es">
+<!-- Comienza el documento HTML y establece el idioma en español -->
+
+<head>
+    <meta charset="UTF-8">
+    <!-- Define la codificación de caracteres como UTF-8, para que acepte tildes y caracteres especiales -->
+
+    <title>Silabando</title>
+    <!-- Título de la página que aparece en la pestaña del navegador -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Importa la fuente "Fredoka" desde Google Fonts para usar en la página -->
+
+    <link rel="stylesheet" href="css/estilos.css">
+    <!-- Vincula el archivo CSS externo que contiene los estilos de la página -->
+</head>
+
+<body>
+
+    <header>
+        <!-- Encabezado principal de la página -->
+        <h1 class="logo">Silabando</h1>
+        <!-- Logo o título principal -->
+
+        <nav>
+            <!-- Barra de navegación -->
+            <ul>
+                <!-- Lista de enlaces de navegación -->
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="quees.html">¿Qué es?</a></li>
+                <li><a href="tipos.html">Tipos de texto</a></li>
+                <li><a href="juego.html">Juego</a></li>
+                <li><a href="conclusion.html">Conclusión</a></li>
+                <li><a href="referencias.html">Referencias</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="principal">
+        <!-- Sección principal de la página de inicio -->
+
+        <div class="barra"></div>
+        <!-- Barra decorativa o separadora -->
+
+        <div class="imagen">
+            <img src="img/niños.jpg" alt="Niños leyendo" class="img-fija-inicio">
+            <!-- Imagen de inicio con clase para tamaño o posición fija -->
+        </div>
+
+        <div class="texto">
+            <h2>Silabando</h2>
+            <!-- Subtítulo de la sección -->
+            <p>¡Descubramos todo acerca de la Tipología textual!</p>
+            <!-- Texto introductorio -->
+        </div>
+
+    </section>
+
+    <section class="contenido">
+        <!-- Sección que contiene el contenido principal de la página -->
+
+        <h2>Introducción</h2>
+        <!-- Título de la sección de introducción -->
+
+        <div class="texto-explicacion" id="intro">
+            <!-- Contenedor de texto con un id para referirse desde JS -->
+
+            <button class="boton-escuchar" onclick="leerTexto('intro')">
+                🔊 Escuchar
+            </button>
+            <!-- Botón que activa la función de leer el texto en voz alta -->
+
+            <button class="boton-escuchar" id="botonPausa-intro" onclick="pausarTexto('intro')">
+                ⏸ Pausar
+            </button>
+            <!-- Botón para pausar o reanudar la lectura del texto -->
+
+            <p>
+                La tipología textual es una herramienta fundamental para 
+                comprender cómo se organizan y comunican las ideas en los 
+                distintos tipos de textos. A través de ella es posible identificar 
+                las características, la estructura y la intención comunicativa 
+                que posee cada texto, lo que facilita su análisis y comprensión.
+                Reconocer los diferentes tipos de textos permite a los lectores 
+                interpretar mejor la información y a los escritores organizar 
+                sus ideas de forma más clara y efectiva.
+            </p>
+            <p>
+                En el ámbito educativo, aprender sobre tipología textual 
+                contribuye al desarrollo de habilidades de lectura y escritura.
+                Al conocer las características de los textos narrativos, 
+                descriptivos, expositivos y argumentativos, los estudiantes 
+                pueden identificar con mayor facilidad la intención del autor 
+                y comprender cómo se construyen los mensajes dentro de un contexto 
+                comunicativo determinado. Esto favorece una lectura más crítica 
+                y una producción escrita más organizada.
+            </p>
+            <p>
+                Este sitio web educativo presenta una introducción sencilla a
+                la tipología textual, con el propósito de facilitar su comprensión
+                de manera clara y accesible. A través de explicaciones breves, 
+                ejemplos visuales y actividades interactivas, se busca apoyar 
+                el aprendizaje de este tema y fomentar el interés por el estudio 
+                de los diferentes tipos de textos.
+            </p>
+            <!-- Párrafos explicativos del contenido de la sección -->
+        </div>
+
+    </section>
+
+    <footer>
+        <!-- Pie de página de la web -->
+
+        <div class="izquierda">
+            <p>Universidad Estatal a Distancia (UNED)</p>
+            <p><i>Josseline Mora Obando</i></p>
+            <!-- Información institucional y autora -->
+        </div>
+
+        <div class="derecha">
+            <p class="linea1">
+                <span>Diseño y Elaboración de Multimedios</span>
+
+                <span class="accesibilidad">
+                    <button onclick="aumentarTexto()">A+</button>
+                    <button onclick="disminuirTexto()">A-</button>
+                </span>
+                <!-- Botones para aumentar o disminuir el tamaño del texto de la sección principal -->
+            </p>
+
+            <p>Código: 2030</p>
+            <!-- Información adicional del curso o proyecto -->
+        </div>
+
+    </footer>
+
+    <script>
+        // VARIABLES Y FUNCIONES PARA AJUSTAR EL TAMAÑO DEL TEXTO
+        let tamañoTexto = 16;
+        // Variable que controla el tamaño actual del texto
+
+        function aumentarTexto() {
+            tamañoTexto += 2; // Incrementa el tamaño en 2px
+            document.querySelector(".contenido").style.fontSize = tamañoTexto + "px";
+            // Aplica el nuevo tamaño de fuente a la sección .contenido
+        }
+
+        function disminuirTexto() {
+            tamañoTexto -= 2; // Disminuye el tamaño en 2px
+            if (tamañoTexto < 12) { tamañoTexto = 12; }
+            // Evita que el texto sea demasiado pequeño
+            document.querySelector(".contenido").style.fontSize = tamañoTexto + "px";
+            // Aplica el tamaño de fuente actualizado
+        }
+    </script>
+
+    <script>
+        // VARIABLES Y FUNCIONES PARA LECTURA DE TEXTO EN VOZ ALTA
+        let textoLeido;
+        let pausado = false;
+
+        function leerTexto(bloque) {
+            // Selecciona todos los párrafos y elementos li dentro del bloque
+            let parrafos = document.querySelectorAll("#" + bloque + " p, #" + bloque + " li");
+            let texto = "";
+            parrafos.forEach(p => { texto += p.innerText + " "; });
+            // Combina todo el texto en una sola cadena
+
+            textoLeido = new SpeechSynthesisUtterance(texto);
+            // Crea un objeto de síntesis de voz con el texto
+            textoLeido.lang = "es-ES"; // Configura el idioma en español
+
+            speechSynthesis.cancel(); // Cancela cualquier lectura en curso
+            speechSynthesis.speak(textoLeido); // Inicia la lectura
+            pausado = false; // Marca como no pausado
+
+            document.getElementById("botonPausa-" + bloque).textContent = "⏸ Pausar";
+            // Cambia el texto del botón de pausa
+        }
+
+        function pausarTexto(bloque) {
+            let boton = document.getElementById("botonPausa-" + bloque);
+
+            if (pausado === false) {
+                speechSynthesis.pause(); // Pausa la lectura
+                pausado = true;
+                boton.textContent = "▶ Reanudar"; // Cambia el texto del botón
+            } else {
+                speechSynthesis.resume(); // Reanuda la lectura
+                pausado = false;
+                boton.textContent = "⏸ Pausar"; // Vuelve a mostrar "Pausar"
+            }
+        }
+    </script>
+
+</body>
+</html>

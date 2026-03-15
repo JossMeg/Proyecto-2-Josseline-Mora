@@ -1,0 +1,222 @@
+﻿<!DOCTYPE html>
+<!-- Define el documento como HTML5 -->
+
+<html lang="es">
+<!-- Comienza el documento HTML y establece el idioma en español -->
+
+<head>
+    <meta charset="UTF-8">
+    <!-- Codificación UTF-8 para aceptar acentos y caracteres especiales -->
+
+    <title>Referencias - Silabando</title>
+    <!-- Título de la página que aparece en la pestaña del navegador -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/estilos.css">
+    <!-- Vincula el archivo CSS externo principal -->
+
+
+    <style>
+        /* ESTILOS DEL CUADRO VERDE CON IMAGEN DE NIÑOS DE FONDO */
+        .caja-referencias {
+            background-color: #a6d89d; /* Color verde base */
+            background-image: url("img/referencias.png"); /* Imagen de fondo con los niños */
+            background-size: cover; /* Ajusta la imagen para cubrir todo el contenedor */
+            background-position: center; /* Centra la imagen */
+            background-repeat: no-repeat; /* Evita que la imagen se repita */
+            padding: 80px 40px; /* Espaciado interno vertical y horizontal */
+            border-radius: 40px; /* Bordes redondeados */
+            max-width: 950px; /* Ancho máximo del contenedor */
+            margin: 40px auto; /* Centra el cuadro con margen superior e inferior */
+            display: flex; /* Flexbox para centrar su contenido */
+            justify-content: center; /* Centra horizontalmente */
+            align-items: center; /* Centra verticalmente */
+        }
+
+        /* ESTILOS DE LA CAJA BLANCA DELANTE DEL FONDO (traslúcida) */
+        .texto-referencias {
+            background-color: rgba(255, 255, 255, 0.7); /* Blanco semi-transparente */
+            padding: 50px; /* Espaciado interno */
+            border-radius: 35px; /* Bordes redondeados */
+            width: 85%; /* Ancho relativo al contenedor padre */
+            color: #0c3d1f; /* Color del texto */
+            font-size: 18px; /* Tamaño de fuente */
+            line-height: 1.8; /* Altura de línea */
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); /* Sombra suave */
+        }
+
+            .texto-referencias p {
+                margin-bottom: 25px; /* Espacio inferior entre párrafos */
+                padding-left: 2em; /* Sangría inicial */
+                text-indent: -2em; /* Estilo de sangría inversa típico de referencias APA */
+            }
+
+            .texto-referencias a {
+                color: #0a5c2e; /* Color de enlaces */
+                font-weight: bold; /* Texto en negrita */
+                text-decoration: underline; /* Subrayado */
+            }
+
+        /* TÍTULO DE LA PÁGINA */
+        h1.titulo-pagina {
+            text-align: center; /* Centra el título */
+            color: #1b5e20; /* Verde oscuro */
+            font-size: 42px; /* Tamaño grande */
+            margin-top: 30px; /* Espacio superior */
+        }
+
+        /* ESTILOS DEL FOOTER */
+        footer {
+            background-color: #222; /* Fondo oscuro */
+            color: white; /* Texto blanco */
+            padding: 20px 50px; /* Espaciado interno */
+            display: flex; /* Flexbox */
+            justify-content: space-between; /* Distribuye izquierda y derecha */
+            align-items: center; /* Centra verticalmente */
+            font-size: 14px; /* Tamaño de fuente */
+            margin-top: 40px; /* Separación superior */
+        }
+
+        .derecha {
+            text-align: right; /* Alinea contenido a la derecha */
+        }
+
+        .linea1 {
+            display: flex; /* Flexbox para los elementos en línea */
+            align-items: center; /* Centra verticalmente */
+            gap: 20px; /* Separación entre elementos */
+            justify-content: flex-end; /* Alinea a la derecha */
+        }
+
+        .accesibilidad button {
+            background: #444; /* Fondo gris oscuro */
+            color: white; /* Texto blanco */
+            border: 1px solid #666; /* Borde gris */
+            padding: 3px 10px; /* Espaciado interno */
+            cursor: pointer; /* Cambia el cursor al pasar sobre el botón */
+            border-radius: 5px; /* Bordes redondeados */
+            margin-left: 5px; /* Separación entre botones */
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1 class="logo">Silabando</h1>
+        <!-- Logo de la página -->
+
+        <nav>
+            <!-- Menú de navegación -->
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="quees.html">¿Qué es?</a></li>
+                <li><a href="tipos.html">Tipos de texto</a></li>
+                <li><a href="juego.html">Juego</a></li>
+                <li><a href="conclusion.html">Conclusión</a></li>
+                <li><a href="referencias.html">Referencias</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="contenido">
+        <!-- Sección principal de contenido -->
+        <h1 class="titulo-pagina">Referencias Bibliográficas</h1>
+        <!-- Título centrado -->
+
+        <div class="caja-referencias">
+            <!-- Contenedor verde con imagen de fondo -->
+
+            <div class="texto-referencias">
+                <!-- Caja blanca traslúcida delante del fondo -->
+                <p>Adam, J. M. (1992). <i>Les textes: Types et prototypes</i>. Nathan.</p>
+                <p>
+                    Cassany, D. (2006). <i>Tras las líneas: Sobre la lectura contemporánea</i>. Anagrama.
+                    (<a href="https://www.researchgate.net/publication/337526721" target="_blank">https://www.researchgate.net/publication/337526721</a>)
+                </p>
+                <p>
+                    Centro Virtual Cervantes. (s. f.). <i>Tipología textual</i>. Instituto Cervantes.
+                    (<a href="https://cvc.cervantes.es" target="_blank">https://cvc.cervantes.es</a>)
+                </p>
+                <p>
+                    Corbacho, J. (2006). Estudios sobre lingüística del texto y tipología textual.
+                    Universidad de Valladolid.(<a href="https://uvadoc.uva.es/bitstream/10324/40055/1/Tesis1654-200109.pdf" target="_blank">https://uvadoc.uva.es/bitstream</a>)
+                </p>
+
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <!-- Parte izquierda del pie -->
+        <div class="izquierda">
+            <p>Universidad Estatal a Distancia (UNED)</p>
+            <p><i>Josseline Mora Obando</i></p>
+        </div>
+
+        <!-- Parte derecha del pie -->
+        <div class="derecha">
+
+            <p class="linea1">
+
+                <span>Diseño y Elaboración de Multimedios</span>
+
+                <!-- Controles de accesibilidad -->
+                <span class="accesibilidad">
+
+                    <!-- Aumentar tamaño de texto -->
+                    <button onclick="aumentarTexto()">A+</button>
+
+                    <!-- Disminuir tamaño de texto -->
+                    <button onclick="disminuirTexto()">A-</button>
+
+                </span>
+
+            </p>
+
+            <p>Código: 2030</p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ================= SCRIPT ACCESIBILIDAD ================= -->
+
+    <script>
+
+        // Tamaño base del texto
+        let tamañoTexto = 16;
+
+        // Función para aumentar tamaño de texto
+        function aumentarTexto() {
+
+            tamañoTexto += 2;
+
+            document.querySelector(".contenido").style.fontSize =
+                tamañoTexto + "px";
+        }
+
+        // Función para disminuir tamaño de texto
+        function disminuirTexto() {
+
+            tamañoTexto -= 2;
+
+            // Evita que el texto sea demasiado pequeño
+            if (tamañoTexto < 12) {
+                tamañoTexto = 12;
+            }
+
+            document.querySelector(".contenido").style.fontSize =
+                tamañoTexto + "px";
+        }
+
+    </script>
+
+</body>
+</html>

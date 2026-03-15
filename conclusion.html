@@ -1,0 +1,172 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Conclusión</title>
+
+    <!-- Fuente de Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Estilos generales del proyecto -->
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+    <!-- CABECERA DEL SITIO -->
+    <header>
+        <h1 class="logo">Silabando</h1>
+
+        <!-- MENÚ DE NAVEGACIÓN -->
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="quees.html">¿Qué es?</a></li>
+                <li><a href="tipos.html">Tipos de texto</a></li>
+                <li><a href="juego.html">Juego</a></li>
+                <li><a href="conclusion.html">Conclusión</a></li>
+                <li><a href="referencias.html">Referencias</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- SECCIÓN PRINCIPAL DE CONTENIDO -->
+    <section class="contenido">
+
+        <h1>Conclusiones</h1>
+
+        <!-- Caja principal que combina texto e imagen -->
+        <div class="caja-explicacion">
+
+            <!-- BLOQUE DE TEXTO -->
+            <div class="texto-explicacion" id="conclusiones">
+
+                <!-- Botones para lectura en voz alta -->
+                <button class="boton-escuchar" onclick="leerTexto('conclusiones')">
+                    🔊 Escuchar
+                </button>
+
+                <button class="boton-escuchar" id="botonPausa-conclusiones" onclick="pausarTexto('conclusiones')">
+                    ⏸ Pausar
+                </button>
+
+                <!-- PARRAFOS DE CONCLUSIÓN -->
+                <p>
+                    La tipología textual nos ayuda a entender que no todos los textos tienen la misma finalidad.
+                    Algunos cuentan historias, otros describen el entorno que nos rodea y otros ilustran
+                    información de forma objetiva y clara. Entender su estructura, sus rasgos y su propósito
+                    comunicativo nos facilita leer con mejor comprensión y escribir con mayor claridad y orden.
+                </p>
+
+                <p>
+                    El texto oral y escrito, además, es una herramienta esencial en nuestra vida cotidiana.
+                    Los textos nos enseñan, nos proporcionan información, nos divierten y nos permiten
+                    compartir saberes y tradiciones de la cultura. Desde una simple charla hasta un cuento
+                    o una noticia, las variadas clases de textos son parte de nuestra comunicación diaria.
+                </p>
+
+                <p>
+                    Valorar la tipología textual no solo fortalece nuestras habilidades académicas,
+                    sino que también nos convierte en comunicadores más conscientes, críticos y creativos.
+                </p>
+
+            </div>
+
+            <!-- BLOQUE DE IMAGEN -->
+            <div class="imagen-explicacion">
+                <img src="img/conclusion.jpg" alt="Conclusión sobre los textos">
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER DEL SITIO -->
+    <footer>
+
+        <div class="izquierda">
+            <p>Universidad Estatal a Distancia (UNED)</p>
+            <p><i>Josseline Mora Obando</i></p>
+        </div>
+
+        <div class="derecha">
+            <p class="linea1">
+                <span>Diseño y Elaboración de Multimedios</span>
+                <span class="accesibilidad">
+                    <!-- Botones para aumentar/disminuir tamaño del texto -->
+                    <button onclick="aumentarTexto()">A+</button>
+                    <button onclick="disminuirTexto()">A-</button>
+                </span>
+            </p>
+            <p>Código: 2030</p>
+        </div>
+
+    </footer>
+
+    <!-- SCRIPT PARA AJUSTE DE TAMAÑO DE TEXTO -->
+    <script>
+        let tamaño = 16; // tamaño inicial del texto
+
+        // Función para aumentar tamaño del texto
+        function aumentarTexto() {
+            tamaño += 2; // incrementar 2px
+            document.body.style.fontSize = tamaño + "px";
+        }
+
+        // Función para disminuir tamaño del texto
+        function disminuirTexto() {
+            tamaño -= 2; // reducir 2px
+            if (tamaño < 12) { tamaño = 12; } // tamaño mínimo
+            document.body.style.fontSize = tamaño + "px";
+        }
+    </script>
+
+    <!-- SCRIPT PARA LECTURA EN VOZ ALTA -->
+    <script>
+        let textoLeido; // variable global para almacenar SpeechSynthesisUtterance
+        let pausado = false; // estado de lectura: pausado o no
+
+        // Función para leer un bloque de texto
+        function leerTexto(bloque) {
+            // Selecciona todos los párrafos dentro del bloque especificado
+            let parrafos = document.querySelectorAll("#" + bloque + " p");
+            let texto = "";
+
+            // Concatenar todo el texto de los párrafos
+            parrafos.forEach(p => {
+                texto += p.innerText + " ";
+            });
+
+            // Crear objeto de lectura en voz alta
+            textoLeido = new SpeechSynthesisUtterance(texto);
+            textoLeido.lang = "es-ES"; // idioma español
+
+            // Cancelar lecturas previas y empezar nueva
+            speechSynthesis.cancel();
+            speechSynthesis.speak(textoLeido);
+
+            // Reiniciar estado de pausa
+            pausado = false;
+            document.getElementById("botonPausa-" + bloque).textContent = "⏸ Pausar";
+        }
+
+        // Función para pausar o reanudar lectura
+        function pausarTexto(bloque) {
+            let boton = document.getElementById("botonPausa-" + bloque);
+
+            if (pausado === false) {
+                // Si no estaba pausado, pausamos
+                speechSynthesis.pause();
+                pausado = true;
+                boton.textContent = "▶ Reanudar";
+            } else {
+                // Si estaba pausado, reanudamos
+                speechSynthesis.resume();
+                pausado = false;
+                boton.textContent = "⏸ Pausar";
+            }
+        }
+    </script>
+
+</body>
+</html>

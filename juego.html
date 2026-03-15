@@ -1,0 +1,357 @@
+﻿<!-- PÁGINA DEL JUEGO SILABANDO -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Juego - Silabando</title>
+
+    <!-- Vinculación de CSS externo -->
+    <link rel="stylesheet" href="css/estilos.css">
+
+    <!-- Fuente personalizada de Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* --------------------------
+           ESTILOS GENERALES DEL JUEGO
+        -------------------------- */
+
+        /* Contenedor principal del contenido */
+        .contenido {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Contenedores de explicación y actividad 3 */
+        .pagina-juego .caja-explicacion,
+        .cuadro-actividad3 {
+            background-color: #a6d89d; /* Verde suave de fondo */
+            border: 2px solid #90c695; /* Borde un poco más oscuro */
+            border-radius: 30px; /* Bordes redondeados */
+            padding: 30px 45px; /* Espaciado interno */
+            margin-bottom: 40px; /* Separación entre cajas */
+            box-shadow: 0 5px 12px rgba(0,0,0,0.1); /* Sombra ligera */
+            display: flex;
+            flex-direction: column; /* Alineación vertical de elementos */
+            align-items: center; /* Centrar horizontalmente */
+        }
+
+        /* --------------------------
+           TÍTULOS
+        -------------------------- */
+        h1.titulo-reto {
+            font-size: 48px;
+            color: #1b5e20;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        h3.subtitulo-juego {
+            color: #2e7d32;
+            font-size: 26px;
+            font-weight: 600;
+            width: 100%;
+            text-align: left;
+        }
+
+        /* --------------------------
+           REGLAS O INSTRUCCIONES
+        -------------------------- */
+        .reglas-extendidas {
+            background: rgba(255, 255, 255, 0.3); /* Transparencia para ver el fondo verde */
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            border-left: 5px solid #4caf50; /* Línea verde lateral */
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+            .reglas-extendidas p {
+                color: #1b5e20;
+                line-height: 1.6;
+                margin: 5px 0;
+                font-size: 16px;
+            }
+
+        /* --------------------------
+           BOTONES DEL JUEGO
+        -------------------------- */
+        .opciones, .retos {
+            display: flex;
+            justify-content: center;
+            gap: 15px; /* Separación entre botones */
+            flex-wrap: wrap; /* Permitir que se vayan a otra línea si no caben */
+            margin-bottom: 20px;
+        }
+
+        .pagina-juego button {
+            background: linear-gradient(145deg, #7ed957, #4caf50); /* Degradado verde */
+            color: white;
+            border: none;
+            padding: 12px 26px;
+            cursor: pointer;
+            font-family: 'Fredoka', sans-serif;
+            border-radius: 60% 40% 55% 45% / 45% 60% 40% 55%; /* Bordes creativos */
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: 0.3s;
+            font-size: 16px;
+        }
+
+            .pagina-juego button:hover {
+                transform: scale(1.05); /* Agrandar ligeramente al pasar el mouse */
+                box-shadow: 0 6px 12px rgba(0,0,0,0.3); /* Sombra más intensa */
+            }
+
+        /* --------------------------
+           CUADROS DE TEXTO
+        -------------------------- */
+        #textoJuego {
+            background: rgba(255, 255, 255, 0.5); /* Fondo semitransparente */
+            padding: 25px;
+            border-radius: 20px;
+            width: 90%;
+            text-align: center;
+            color: #1b5e20;
+            font-size: 19px;
+            min-height: 60px; /* Para mantener espacio aunque el texto sea corto */
+        }
+
+        #textoUsuario {
+            width: 85%;
+            min-height: 180px;
+            border-radius: 20px;
+            border: 2px solid #90c695;
+            padding: 20px;
+            margin-top: 5px;
+            font-family: inherit;
+            font-size: 16px;
+            resize: none; /* Evitar que el usuario cambie el tamaño */
+        }
+
+        /* --------------------------
+           VENTANA EMERGENTE FINAL
+        -------------------------- */
+        #superposicion-resultado {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8); /* Fondo oscuro */
+            backdrop-filter: blur(5px); /* Difuminar contenido detrás */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: 0.5s ease;
+        }
+
+            /* Ocultar ventana emergente */
+            #superposicion-resultado.oculto {
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+            }
+
+        #contenedor-mensaje {
+            background-color: #6a1b9a; /* Morado */
+            width: 90%;
+            max-width: 450px;
+            aspect-ratio: 1/1; /* Mantener círculo */
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            font-family: 'Fredoka', sans-serif;
+        }
+
+            #contenedor-mensaje img {
+                width: 140px;
+                margin-bottom: 15px;
+            }
+
+            #contenedor-mensaje h2 {
+                font-size: 28px;
+                margin: 10px 0;
+                text-transform: uppercase;
+            }
+
+            #contenedor-mensaje p {
+                font-size: 17px;
+                margin: 10px 0;
+                line-height: 1.4;
+                opacity: 0.9;
+            }
+
+        .boton-reintento {
+            margin-top: 15px;
+            background: white;
+            color: #6a1b9a;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        /* --------------------------
+           ACTIVIDAD 3: PASOS
+        -------------------------- */
+        .pasos-actividad {
+            list-style: none;
+            padding: 0;
+            width: 100%;
+        }
+
+            .pasos-actividad li {
+                background: rgba(255, 255, 255, 0.5);
+                margin-bottom: 10px;
+                padding: 15px 25px;
+                border-radius: 15px;
+                display: flex;
+                align-items: center;
+                color: #1b5e20;
+                font-size: 17px;
+            }
+    </style>
+</head>
+
+<body class="pagina-juego">
+
+    <!-- HEADER -->
+    <header>
+        <h1 class="logo">Silabando</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="quees.html">¿Qué es?</a></li>
+                <li><a href="tipos.html">Tipos de texto</a></li>
+                <li><a href="juego.html">Juego</a></li>
+                <li><a href="conclusion.html">Conclusión</a></li>
+                <li><a href="referencias.html">Referencias</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <h1 class="titulo-reto">Reto Silabando</h1>
+
+
+    <section class="contenido">
+
+        <h2 class="subtitulo-juego">Reglas del reto</h2>
+
+        <p class="reglas">
+            Lee cada actividad con atención y sigue las instrucciones.
+            Selecciona la respuesta que consideres correcta según el tipo de texto.
+            Si te equivocas, no pasa nada: puedes intentarlo nuevamente.
+            El objetivo es reconocer cómo funcionan los distintos tipos de textos.
+        </p>
+        <!-- Juego 1: Identificar tipo textual -->
+        <div class="caja-explicacion">
+            <h3 class="subtitulo-juego">Juego 1: Identifica el tipo textual</h3>
+            <div class="reglas-extendidas">
+                <p><strong>¿Cómo jugar?</strong> Analiza el texto y decide si es narrativo, descriptivo o expositivo.</p>
+                <p><strong>Instrucciones:</strong> Lee con atención. Si aciertas, avanzarás hasta ganar el trofeo final.</p>
+
+            </div>
+
+            <!-- Botones de opción -->
+            <div class="opciones" id="botonesJuego1">
+                <button onclick="verificar('narrativo')">Narrativo</button>
+                <button onclick="verificar('descriptivo')">Descriptivo</button>
+                <button onclick="verificar('expositivo')">Expositivo</button>
+            </div>
+            <p id="contadorPregunta"></p>
+            <p id="textoJuego"></p> <!-- Texto que debe analizar el usuario -->
+
+
+            <!-- Retroalimentación rápida -->
+            <div style="text-align:center; margin-top:15px;">
+                <img id="imagenPizarra" src="img/inicio.png" style="width:110px;">
+                <p id="mensajeRapido" style="font-weight:800; font-size:18px; color:#1b5e20; margin-top:5px; min-height:22px;"></p>
+            </div>
+        </div>
+
+        <!-- Juego 2: Crear texto propio -->
+        <div class="caja-explicacion">
+            <h3 class="subtitulo-juego">Juego 2: Crea tu propio texto</h3>
+            <div class="reglas-extendidas">
+                <p><strong>¿Cómo jugar?</strong> Elige un desafío y redacta tu texto en el cuadro blanco.</p>
+                <p><strong>Instrucciones:</strong> Selecciona un reto, escribe y usa el altavoz para escucharlo.</p>
+            </div>
+
+            <div class="retos">
+                <button onclick="seleccionarReto('Cuenta una anécdota divertida')">Cuenta una anécdota</button>
+                <button onclick="seleccionarReto('Describe tu lugar favorito')">Describe un lugar</button>
+                <button onclick="seleccionarReto('Explica cómo hacer algo sencillo')">Explica algo</button>
+            </div>
+
+            <p id="retoElegido" style="font-weight:600; color:#1b5e20;"></p>
+            <textarea id="textoUsuario" placeholder="Escribe aquí tu texto creativo..."></textarea>
+            <button onclick="escucharTexto()" style="border-radius:15px; padding:12px 30px; margin-top:20px;">🔊 Escuchar mi texto</button>
+        </div>
+
+        <!-- Actividad 3: Reflexión -->
+        <div class="cuadro-actividad3">
+            <h2 style="color:#1b5e20;">Actividad 3: Reflexionemos</h2>
+            <ul class="pasos-actividad">
+                <li>✔️ Lee el texto que hiciste al grupo. </li>
+                <li>✔️ Escucha a tus compañeros y deja que adivinen qué tipo de texto escogiste</li>
+                <li>✔️ Explica tu elección a tus compañeros y maestra.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Ventana emergente final -->
+    <div id="superposicion-resultado" class="oculto">
+        <div id="contenedor-mensaje"></div>
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <!-- Parte izquierda del pie -->
+        <div class="izquierda">
+            <p>Universidad Estatal a Distancia (UNED)</p>
+            <p><i>Josseline Mora Obando</i></p>
+        </div>
+
+        <!-- Parte derecha del pie -->
+        <div class="derecha">
+
+            <p class="linea1">
+
+                <span>Diseño y Elaboración de Multimedios</span>
+
+                <!-- Controles de accesibilidad -->
+                <span class="accesibilidad">
+
+                    <!-- Aumentar tamaño de texto -->
+                    <button onclick="aumentarTexto()">A+</button>
+
+                    <!-- Disminuir tamaño de texto -->
+                    <button onclick="disminuirTexto()">A-</button>
+
+                </span>
+
+            </p>
+
+            <p>Código: 2030</p>
+
+        </div>
+
+    </footer>
+
+    <script src="js/juego.js"></script>
+
+</body>
+</html>
